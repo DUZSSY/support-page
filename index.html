@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>如果你喜欢我的内容，欢迎打赏支持我！</title>
+  <style>
+    :root { --max-width:720px; --gap:16px; --card-bg:#fff; --muted:#666; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      max-width: var(--max-width);
+      color: #111;
+      background: #f7f7f8;
+      text-align: center;
+    }
+    h1 { margin: 0 0 0.25rem; font-size: 1.6rem; }
+    h2.sub { margin: 0.2rem 0 0; font-size: 1rem; color: var(--muted); font-weight: 500; }
+    p.lead { margin-top:0.6rem; color: var(--muted); line-height:1.5; }
+    .grid {
+      display: flex;
+      gap: var(--gap);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid #ececec;
+      border-radius: 10px;
+      padding: 1rem;
+      width: 260px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+    .caption { margin-top: 0.6rem; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .actions { margin-top: 1rem; display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap; }
+    .btn {
+      display:inline-block;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      color: white;
+      background: #2563eb;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn.secondary { background: #6b7280; }
+    footer { margin-top: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+    code { background:#f3f4f6; padding:2px 6px; border-radius:4px; font-size:0.9em; }
+    @media (max-width:560px){
+      .card { width: 100%; max-width:320px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>如果你喜欢我的内容，欢迎打赏支持我！</h1>
+  <h2 class="sub">If you enjoy my content, please consider supporting me!</h2>
+
+  <p class="lead">
+    AI助手是一个用于思源笔记的插件，专注于文本块级 AI 编辑的思源笔记插件——选中即编辑，所见即所得。<br>
+    AI Assistant is a plugin for SiYuan Note focused on block-level AI editing — select to edit, WYSIWYG.
+  </p>
+
+  <p class="lead" style="margin-top:0.6rem;">
+    如果我的内容对你有帮助，或者你希望我能够持续更新、创作更多作品，欢迎通过下面的二维码打赏支持我。<br>
+    If my work helps you or you'd like me to keep creating and updating, please consider supporting me via the QR code below.
+  </p>
+
+  <div class="grid" role="list" aria-label="支持方式 / Support options">
+    <!-- 微信支付二维码 -->
+    <div class="card" role="listitem" aria-label="微信支付 / WeChat Pay">
+      <div class="qr">
+        <img id="qr-pay" src="image/5ec7.jpg" alt="二维码：用于微信支付 / QR code for WeChat Pay" />
+      </div>
+      <div class="caption">微信 / WeChat</div>
+      <div class="muted">长按图片识别或用微信扫一扫。<br>Long press the image to recognize or scan with WeChat.</div>
+    </div>
+  </div>
+
+  <div class="actions" aria-hidden="false">
+    <a id="download-btn" class="btn" href="image/5ec7.jpg" download="support-qrcode.jpg">下载二维码 / Download QR</a>
+    <a class="btn secondary" href="#" onclick="showTip();return false;">如何使用？ / How to use?</a>
+  </div>
+
+  <p class="muted" style="margin-top:1rem;">谢谢你的支持！Thank you for your support!</p>
+
+  <script>
+    function showTip(){
+      alert('在手机上：长按图片并选择「识别图中二维码」；或在微信/支付宝中打开「扫一扫」并扫描。\n\nOn mobile: long-press the image to recognize the QR code, or open WeChat/Alipay and use Scan.');
+    }
+    // 如果你的图片文件名不是 qrcode.png，可以在这里替换：
+    // const imgFile = 'images/wechat.png';
+    // document.getElementById('qr-wechat').src = imgFile;
+    // document.getElementById('qr-alipay').src = imgFile;
+    // document.getElementById('download-btn').href = imgFile;
+  </script>
+</body>
+</html>
